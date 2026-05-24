@@ -13,25 +13,6 @@ namespace blc {
 
 // ---- Minimal JSON helpers (no heap allocation for simple cases) ---------
 
-// Find value of a string-valued key in a flat JSON object.
-// Returns empty string_view if not found.
-static std::string_view json_str_field(std::string_view json, std::string_view key) {
-    // Look for "key":"VALUE" or "key": "VALUE"
-    std::string needle;
-    needle.reserve(key.size() + 3);
-    needle += '"'; needle += key; needle += '"';
-
-    auto pos = json.find(needle);
-    if (pos == std::string_view::npos) return {};
-    pos += needle.size();
-    while (pos < json.size() && (json[pos] == ':' || json[pos] == ' ')) ++pos;
-    if (pos >= json.size() || json[pos] != '"') return {};
-    ++pos;
-    auto end = json.find('"', pos);
-    if (end == std::string_view::npos) return {};
-    return json.substr(pos, end - pos);
-}
-
 // Extract a numeric field value (up to first non-digit/dot/minus after ':')
 static std::string_view json_num_field(std::string_view json, std::string_view key) {
     std::string needle;
