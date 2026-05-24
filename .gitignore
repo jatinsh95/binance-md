@@ -1,0 +1,15 @@
+build/
+*.csv
+*.o
+*.a
+*.so
+*.dylib
+.env
+config/secrets.json
+.DS_Store
+*.swp
+*.swo
+cmake-build-*/
+.idea/
+.vscode/
+compile_commands.json
